@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aviator Predictor Pro</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet"><style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#050505;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* Neon Background */
+body::before{
+  content:'';
+  position:fixed;
+  width:500px;
+  height:500px;
+  background:red;
+  filter:blur(180px);
+  opacity:0.25;
+  top:-150px;
+  left:-100px;
+  z-index:-1;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  width:400px;
+  height:400px;
+  background:#ff2a2a;
+  filter:blur(180px);
+  opacity:0.2;
+  bottom:-120px;
+  right:-80px;
+  z-index:-1;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 8%;
+  position:sticky;
+  top:0;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,0,0,0.2);
+  z-index:100;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:900;
+}
+
+.logo span{
+  color:#ff1e1e;
+  text-shadow:0 0 20px red;
+}
+
+.toggle{
+  background:linear-gradient(45deg,#ff0000,#8b0000);
+  border:none;
+  color:white;
+  padding:12px 22px;
+  border-radius:14px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 0 25px rgba(255,0,0,0.5);
+}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:60px 8%;
+  gap:60px;
+  flex-wrap:wrap;
+}
+
+.hero-text{
+  flex:1;
+  min-width:300px;
+}
+
+.hero-text h1{
+  font-size:80px;
+  line-height:1;
+  margin-bottom:25px;
+  font-weight:900;
+}
+
+.hero-text h1 span{
+  color:#ff1e1e;
+  text-shadow:0 0 25px red;
+}
+
+.hero-text p{
+  color:#cfcfcf;
+  font-size:18px;
+  line-height:1.8;
+  margin-bottom:35px;
+  max-width:650px;
+}
+
+.btns{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:16px 34px;
+  border-radius:18px;
+  text-decoration:none;
+  font-weight:700;
+  transition:0.3s;
+}
+
+.primary{
+  background:linear-gradient(45deg,#ff0000,#8b0000);
+  color:white;
+  box-shadow:0 0 35px rgba(255,0,0,0.5);
+}
+
+.primary:hover{
+  transform:scale(1.05);
+}
+
+.secondary{
+  border:1px solid rgba(255,0,0,0.5);
+  color:white;
+  backdrop-filter:blur(8px);
+}
+
+.secondary:hover{
+  background:rgba(255,0,0,0.1);
+}
+
+.phone{
+  width:340px;
+  background:rgba(20,20,20,0.95);
+  border:1px solid rgba(255,0,0,0.3);
+  border-radius:35px;
+  padding:20px;
+  box-shadow:0 0 40px rgba(255,0,0,0.2);
+  position:relative;
+}
+
+.phone::before{
+  content:'';
+  position:absolute;
+  inset:-2px;
+  border-radius:35px;
+  background:linear-gradient(45deg,#ff0000,transparent,#ff0000);
+  z-index:-1;
+  filter:blur(10px);
+}
+
+.signal{
+  background:#0f0f0f;
+  border-radius:25px;
+  padding:20px;
+}
+
+.live{
+  color:#00ff62;
+  font-weight:700;
+  margin-bottom:25px;
+}
+
+.multiplier{
+  font-size:70px;
+  text-align:center;
+  font-weight:900;
+  color:#ff2a2a;
+  text-shadow:0 0 25px red;
+  margin:25px 0;
+}
+
+.graph{
+  width:100%;
+  height:180px;
+  border-radius:20px;
+  background:linear-gradient(to top right,#130000,#1f0000,#000);
+  position:relative;
+  overflow:hidden;
+}
+
+.graph::before{
+  content:'';
+  position:absolute;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  border-top:4px solid red;
+  border-right:4px solid transparent;
+  transform:rotate(45deg);
+  bottom:-100px;
+  left:20px;
+  box-shadow:0 0 20px red;
+}
+
+.scan-btn{
+  width:100%;
+  margin-top:25px;
+  padding:16px;
+  border:none;
+  border-radius:18px;
+  background:linear-gradient(45deg,#ff0000,#8b0000);
+  color:white;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 0 30px rgba(255,0,0,0.4);
+}
+
+.features{
+  padding:100px 8%;
+}
+
+.section-title{
+  text-align:center;
+  font-size:55px;
+  margin-bottom:70px;
+  font-weight:900;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:rgba(15,15,15,0.95);
+  border:1px solid rgba(255,0,0,0.2);
+  border-radius:30px;
+  padding:35px;
+  transition:0.3s;
+  backdrop-filter:blur(10px);
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 35px rgba(255,0,0,0.2);
+}
+
+.card h3{
+  margin:20px 0;
+  font-size:28px;
+}
+
+.card p{
+  color:#bfbfbf;
+  line-height:1.8;
+}
+
+.download{
+  padding:100px 8%;
+  text-align:center;
+}
+
+.download-box{
+  background:rgba(10,10,10,0.95);
+  border:1px solid rgba(255,0,0,0.2);
+  border-radius:40px;
+  padding:70px 30px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 50px rgba(255,0,0,0.15);
+}
+
+.download-box h2{
+  font-size:60px;
+  margin-bottom:20px;
+}
+
+.download-box p{
+  color:#cfcfcf;
+  max-width:700px;
+  margin:0 auto 40px;
+  line-height:1.8;
+}
+
+footer{
+  padding:40px 8%;
+  text-align:center;
+  color:#888;
+  border-top:1px solid rgba(255,0,0,0.1);
+}
+
+.light-mode{
+  background:#f5f5f5;
+  color:black;
+}
+
+.light-mode .card,
+.light-mode .phone,
+.light-mode .download-box,
+.light-mode .signal{
+  background:white;
+  color:black;
+}
+
+@media(max-width:768px){
+  .hero-text h1{
+    font-size:55px;
+  }
+
+  .section-title,
+  .download-box h2{
+    font-size:40px;
+  }
+
+  .phone{
+    width:100%;
+  }
+}
+</style></head>
+<body><header>
+  <div class="logo">AVIATOR <span>PRO</span></div>
+  <button class="toggle" onclick="toggleMode()">🌙 Mode</button>
+</header><section class="hero">
+  <div class="hero-text">
+    <h1>AVIATOR <span>PREDICTOR PRO</span></h1><p>
+  Advanced signal-style interface with premium visuals, real-time style alerts,
+  VIP features, and futuristic neon design built for a next-level experience.
+</p>
+
+<div class="btns">
+  <a href="#download" class="btn primary">Download APK</a>
+  <a href="https://t.me/AviatorSouthAfricas" class="btn secondary">Join VIP</a>
+</div>
+
+  </div>  <div class="phone">
+    <div class="signal">
+      <div class="live">● LIVE SIGNAL</div><div class="graph"></div>
+
+  <div class="multiplier">4.82x</div>
+
+  <button class="scan-btn">SCAN SIGNALS</button>
+</div>
+
+  </div>
+</section><section class="features">
+  <h2 class="section-title">PREMIUM FEATURES</h2>  <div class="cards">
+    <div class="card">
+      <h3>⚡ Fast Experience</h3>
+      <p>Lightweight APK with smooth animations and fast loading system.</p>
+    </div><div class="card">
+  <h3>🔥 Neon Interface</h3>
+  <p>Modern black and red glowing design inspired by premium apps.</p>
+</div>
+
+<div class="card">
+  <h3>👑 VIP Community</h3>
+  <p>Join exclusive members area with updates and premium access.</p>
+</div>
+
+  </div>
+</section><section class="download" id="download">
+  <div class="download-box">
+    <h2>DOWNLOAD APK</h2><p>
+  Get instant access to Aviator Predictor Pro and experience the premium neon interface.
+</p>
+
+<a href="AVIATOR SIGNAL PRO (1).apk" download class="btn primary">
+  DOWNLOAD NOW
+</a>
+
+  </div>
+</section><footer>
+  Aviator Predictor Pro © 2026<br><br>
+  Entertainment & informational purposes only.
+</footer><script>
+function toggleMode(){
+  document.body.classList.toggle('light-mode');
+}
+</script></body>
+</html>
